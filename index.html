@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>株式会社Filix | hamp.aiの開発・運営</title>
+  <meta name="description"
+    content="株式会社Filixは、同人誌即売会DXプラットフォーム「hamp.ai」の開発・運営を中心に、オタク・クリエイター・創作イベント領域の体験をプロダクトでアップデートしています。" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://filix.jp/" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --line-strong: #d0d0d0;
+      --surface: #fafafa;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI",
+        "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav a {
+      color: var(--muted);
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .hero__eyebrow {
+      display: inline-block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+    }
+
+    .hero p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 52em;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 80px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .about-card {
+      border: 1px solid var(--line);
+      padding: 20px;
+      background: #fff;
+    }
+
+    .about-card p {
+      margin: 0;
+    }
+
+    .company-table {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .company-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .company-row dt {
+      color: var(--muted);
+    }
+
+    .company-row dd {
+      margin: 0;
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .business-card {
+      border: 1px solid var(--line);
+      padding: 18px;
+      background: #fff;
+    }
+
+    .business-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .business-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .business-card--featured {
+      grid-column: 1 / -1;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .business-feature {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+
+    .business-feature__media {
+      border-right: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .business-feature__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .business-feature__body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .business-feature__body h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .business-feature__body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .business-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .business-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .news-date {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .news-title {
+      font-size: 0.95rem;
+    }
+
+    .news-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--line-strong);
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    .news-title-button {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .news-title-button:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .news-more {
+      margin-top: 12px;
+    }
+
+    .news-more__panel {
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      will-change: height, opacity;
+    }
+
+    .news-more__panel.is-open {
+      opacity: 1;
+    }
+
+    .news-list--archive {
+      border-top: 0;
+    }
+
+    .news-more__toggle {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .news-more__toggle:hover {
+      background: var(--surface);
+    }
+
+    .news-more__toggle::after {
+      content: "▾";
+      line-height: 1;
+      transition: transform 220ms ease;
+    }
+
+    .news-more__toggle[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+
+    .news-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, visibility 0s linear 220ms;
+    }
+
+    .news-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 240ms ease;
+    }
+
+    .news-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transition: opacity 240ms ease;
+    }
+
+    .news-modal.is-open .news-modal__backdrop {
+      opacity: 1;
+    }
+
+    .news-modal__dialog {
+      position: relative;
+      width: min(calc(100% - 32px), 760px);
+      margin: min(8vh, 64px) auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      will-change: transform, opacity;
+    }
+
+    .news-modal.is-open .news-modal__dialog {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .news-modal__inner {
+      padding: 20px;
+    }
+
+    .news-modal__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-modal__meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .news-modal__date {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .news-modal__close {
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .news-modal__close:hover {
+      background: var(--surface);
+    }
+
+    .news-modal__title {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .news-modal__body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .news-modal__body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+
+    body.is-modal-open {
+      overflow: hidden;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .contact-card,
+    .contact-form {
+      border: 1px solid var(--line);
+      padding: 20px;
+      background: #fff;
+    }
+
+    .contact-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .contact-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .contact-form .field+.field {
+      margin-top: 12px;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 0;
+      font: inherit;
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      opacity: 0.9;
+    }
+
+    .contact-form button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .contact-form .checkbox-field {
+      margin-top: 12px;
+    }
+
+    .contact-form .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .contact-form .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      flex: 0 0 auto;
+      accent-color: #111;
+    }
+
+    .contact-form .checkbox-label a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .hidden-iframe {
+      display: none;
+      width: 0;
+      height: 0;
+      border: 0;
+    }
+
+    .note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .site-footer {
+      padding: 28px 0 40px;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+
+      .hero__grid,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .business-feature {
+        grid-template-columns: 1fr;
+      }
+
+      .business-feature__media {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .business-feature__body {
+        gap: 10px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .news-modal,
+      .news-modal__backdrop,
+      .news-modal__dialog {
+        transition: none;
+      }
+
+      .news-modal__dialog {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        gap: 12px;
+        font-size: 0.86rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .business-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .company-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        align-items: start;
+      }
+
+      .site-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="FILIX ホーム">
+        <img src="images/sozai/Filix8x.png" alt="Filix ロゴ" />
+      </a>
+      <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a href="#about">About</a>
+        <a href="#business">事業内容</a>
+        <a href="#news">ニュース</a>
+        <a href="#contact">問合せ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__eyebrow">FILIX INC.</span>
+          <h1>
+            クリエイターとコミュニティの熱量を、<br />
+            事業と体験価値につなげる。
+          </h1>
+          <p>
+            Filixは、hamp.ai の運営を軸に、イベント起点のコミュニティ体験を設計・開発しています。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>ABOUT</h2>
+        </div>
+
+        <div class="about-card">
+          <p>
+            Filixは、創作コミュニティの現場で生まれる熱量を、イベント・発見・参加体験として継続的に届けるための仕組みづくりに取り組んでいます。<br>
+            オンラインとオフラインをまたぐ運営導線を整理し、主催者・参加者・クリエイターが使いやすい体験設計を重視しています。
+          </p>
+
+          <dl class="company-table">
+            <div class="company-row">
+              <dt>会社名</dt>
+              <dd>株式会社Filix</dd>
+            </div>
+            <div class="company-row">
+              <dt>代表</dt>
+              <dd>池田 雄貴</dd>
+            </div>
+            <div class="company-row">
+              <dt>設立</dt>
+              <dd>2022年2月</dd>
+            </div>
+            <div class="company-row">
+              <dt>事業内容</dt>
+              <dd>インターネットサービスの企画・開発・運営</dd>
+            </div>
+            <div class="company-row">
+              <dt>主要サービス</dt>
+              <dd>hamp.ai（ユーザー生成イベントプラットフォーム）</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="business">
+      <div class="container">
+        <div class="section-head">
+          <h2>事業内容</h2>
+        </div>
+
+        <div class="business-grid">
+          <article class="business-card business-card--featured">
+            <div class="business-feature">
+              <div class="business-feature__media">
+                <img src="images/sozai/topβ4.webp" alt="hamp.ai スマートカタログのイメージ" />
+              </div>
+              <div class="business-feature__body">
+                <h3>hamp.ai の運営（主事業）</h3>
+                <p>
+                  同人誌即売会・創作イベント向けのDXプラットフォーム「hamp.ai」の企画・開発・運営を行っています。申込み管理、Webカタログ、運営導線の整備など、イベント運営に必要な機能を継続的に改善しています。
+                </p>
+                <a class="business-link" href="https://lp.hamp.ai/" target="_blank" rel="noopener noreferrer">hamp.ai
+                  のサービスサイトを見る</a>
+
+              </div>
+            </div>
+          </article>
+
+          <article class="business-card">
+            <h3>プロダクト開発</h3>
+            <p>
+              Filixは、「hamp.ai」の開発・運営を主軸に、オタク・クリエイター・創作イベントを取り巻くレガシーな体験や慣習を、UI/UX設計と実装力で再設計するプロダクトカンパニーです。
+              現場の熱量や文化的文脈を損なわず、使いやすさ・運用しやすさ・拡張性を両立する形で、創作の場そのものをアップデートしています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="container">
+        <div class="section-head">
+          <h2>NEWS</h2>
+        </div>
+
+        <ul class="news-list">
+          <li class="news-item">
+            <time class="news-date" datetime="2026-02-21">2026.02.21</time>
+            <button type="button" class="news-title news-title-button" data-news-id="site-launch">
+              会社サイトを公開しました。
+            </button>
+            <span class="news-tag">INFO</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="newsModal" class="news-modal" aria-hidden="true">
+      <div class="news-modal__backdrop" data-news-modal-close></div>
+      <div class="news-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+        <div class="news-modal__inner">
+          <div class="news-modal__header">
+            <div class="news-modal__meta">
+              <time id="newsModalDate" class="news-modal__date" datetime=""></time>
+              <span id="newsModalTag" class="news-tag"></span>
+            </div>
+            <button type="button" class="news-modal__close" data-news-modal-close>
+              閉じる
+            </button>
+          </div>
+          <h3 id="newsModalTitle" class="news-modal__title"></h3>
+          <div class="news-modal__body">
+            <p id="newsModalBody"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>お問い合わせ</h2>
+          <p>サービス連携・取材・法人・投資相談に関するご相談を受け付けています。</p>
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-card" aria-label="お問い合わせに関するご案内">
+            <p>
+              下記フォームよりお問い合わせください。内容を確認のうえ、担当者より順次ご返信いたします。
+            </p>
+            <ul>
+              <li>営業日：平日 11:00〜18:00（土日祝を除く）</li>
+              <li>通常、2〜5営業日以内を目安にご返信します</li>
+              <li>内容により、回答までお時間をいただく場合があります</li>
+              <li>hamp.aiユーザー向け（申込み・決済・参加等）のお問い合わせは、別窓口をご利用ください</li>
+            </ul>
+          </div>
+
+          <div>
+            <form id="contactForm" class="contact-form"
+              action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeZvTvPNcPbsRYN7ByJhv5y0bdk3ottLCW1c9WLxKeCiVzpDw/formResponse"
+              method="post" target="hidden_iframe" accept-charset="UTF-8">
+              <div class="field">
+                <label for="name">お名前</label>
+                <input id="name" name="entry.1967017620" type="text" placeholder="山田 太郎" autocomplete="name" required />
+              </div>
+
+              <div class="field">
+                <label for="email">メールアドレス</label>
+                <input id="email" name="entry.1328248680" type="email" placeholder="example@company.jp"
+                  autocomplete="email" required />
+              </div>
+
+              <div class="field">
+                <label for="message">お問い合わせ内容</label>
+                <textarea id="message" name="entry.398590760" placeholder="ご相談内容、ご依頼背景、希望時期などをご記入ください"
+                  required></textarea>
+              </div>
+
+              <div class="checkbox-field">
+                <label class="checkbox-label" for="privacy-consent">
+                  <input id="privacy-consent" name="privacy-consent" type="checkbox" required />
+                  <span>
+                    <a href="https://verbose-sing-ad8.notion.site/953f1113bf534ce3b09be8a957689775" target="_blank"
+                      rel="noopener noreferrer">プライバシーポリシー</a>
+                    を確認し、内容に同意しました。
+                  </span>
+                </label>
+              </div>
+
+              <button id="contactSubmitButton" type="submit">送信する</button>
+              <p id="contactStatus" class="form-status" aria-live="polite"></p>
+              <p class="note">※ 内容によっては返信できない場合があります。あらかじめご了承ください。</p>
+            </form>
+
+            <iframe id="hidden_iframe" name="hidden_iframe" class="hidden-iframe" title="問い合わせフォーム送信用フレーム"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>© Filix Inc.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#business">事業内容</a>
+        <a href="#news">ニュース</a>
+        <a href="#contact">問合せ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById("contactForm");
+      const iframe = document.getElementById("hidden_iframe");
+      const status = document.getElementById("contactStatus");
+      const submitButton = document.getElementById("contactSubmitButton");
+
+      if (form && iframe && status && submitButton) {
+        let isSubmitting = false;
+
+        const setFormStatus = (message, visible = true) => {
+          status.textContent = message;
+          status.className = visible ? "form-status is-visible" : "form-status";
+        };
+
+        iframe.addEventListener("load", () => {
+          if (!isSubmitting) return;
+
+          isSubmitting = false;
+          submitButton.disabled = false;
+          setFormStatus(
+            "お問い合わせを受け付けました。内容を確認のうえ、順次ご連絡いたします。"
+          );
+          form.reset();
+        });
+
+        form.addEventListener("submit", (event) => {
+          setFormStatus("", false);
+
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            form.reportValidity();
+            return;
+          }
+
+          if (isSubmitting) {
+            event.preventDefault();
+            return;
+          }
+
+          isSubmitting = true;
+          submitButton.disabled = true;
+          setFormStatus("送信中です…");
+        });
+      }
+
+      const newsData = {
+        "site-launch": {
+          dateLabel: "2026.02.21",
+          dateValue: "2026-02-21",
+          tag: "INFO",
+          title: "会社サイトを公開しました。",
+          body: `株式会社Filixの会社情報ページを公開しました。\n\nAbout / 事業内容 / News / 問合せの最小構成で、必要な情報をシンプルに確認できる内容にしています。今後は運用にあわせてニュース更新などを行っていきます。`,
+        }
+      };
+
+      const initNewsCollapse = () => {
+        const NEWS_VISIBLE_COUNT = 5;
+        const newsList = document.querySelector("#news .news-list");
+        if (!newsList) return;
+
+        const items = Array.from(newsList.children).filter(
+          (node) => node instanceof HTMLElement && node.classList.contains("news-item")
+        );
+
+        if (items.length <= NEWS_VISIBLE_COUNT) return;
+
+        const olderItems = items.slice(NEWS_VISIBLE_COUNT);
+        const moreWrap = document.createElement("div");
+        moreWrap.className = "news-more";
+
+        const panel = document.createElement("div");
+        panel.className = "news-more__panel";
+        panel.id = "newsMorePanel";
+        panel.setAttribute("aria-hidden", "true");
+
+        const archiveList = document.createElement("ul");
+        archiveList.className = "news-list news-list--archive";
+
+        olderItems.forEach((item) => {
+          archiveList.appendChild(item);
+        });
+
+        panel.appendChild(archiveList);
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "news-more__toggle";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-controls", "newsMorePanel");
+        toggle.textContent = `もっと見る（過去${olderItems.length}件）`;
+
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let isOpen = false;
+        let isAnimating = false;
+
+        const setClosedState = () => {
+          panel.classList.remove("is-open");
+          panel.style.height = "0px";
+          panel.setAttribute("aria-hidden", "true");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = `もっと見る（過去${olderItems.length}件）`;
+        };
+
+        const setOpenState = () => {
+          panel.classList.add("is-open");
+          panel.setAttribute("aria-hidden", "false");
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.textContent = "閉じる";
+        };
+
+        setClosedState();
+
+        const openPanel = () => {
+          if (isAnimating || isOpen) return;
+          isAnimating = true;
+          isOpen = true;
+
+          setOpenState();
+
+          if (reducedMotion) {
+            panel.style.height = "auto";
+            isAnimating = false;
+            return;
+          }
+
+          panel.style.height = "0px";
+          requestAnimationFrame(() => {
+            const targetHeight = panel.scrollHeight;
+            panel.style.height = `${targetHeight}px`;
+          });
+        };
+
+        const closePanel = () => {
+          if (isAnimating || !isOpen) return;
+          isAnimating = true;
+          isOpen = false;
+
+          if (reducedMotion) {
+            setClosedState();
+            panel.style.height = "0px";
+            isAnimating = false;
+            return;
+          }
+
+          const currentHeight = panel.scrollHeight;
+          panel.style.height = `${currentHeight}px`;
+          requestAnimationFrame(() => {
+            panel.classList.remove("is-open");
+            panel.setAttribute("aria-hidden", "true");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.textContent = `もっと見る（過去${olderItems.length}件）`;
+            panel.style.height = "0px";
+          });
+        };
+
+        panel.addEventListener("transitionend", (event) => {
+          if (event.propertyName !== "height") return;
+
+          if (isOpen) {
+            panel.style.height = "auto";
+          }
+          isAnimating = false;
+        });
+
+        toggle.addEventListener("click", () => {
+          if (isOpen) {
+            closePanel();
+          } else {
+            openPanel();
+          }
+        });
+
+        moreWrap.appendChild(panel);
+        moreWrap.appendChild(toggle);
+        newsList.insertAdjacentElement("afterend", moreWrap);
+      };
+
+      initNewsCollapse();
+
+      const newsModal = document.getElementById("newsModal");
+      const newsModalTitle = document.getElementById("newsModalTitle");
+      const newsModalDate = document.getElementById("newsModalDate");
+      const newsModalTag = document.getElementById("newsModalTag");
+      const newsModalBody = document.getElementById("newsModalBody");
+      const newsButtons = document.querySelectorAll("[data-news-id]");
+
+      if (
+        newsModal &&
+        newsModalTitle &&
+        newsModalDate &&
+        newsModalTag &&
+        newsModalBody &&
+        newsButtons.length > 0
+      ) {
+        let lastFocusedElement = null;
+        const closeButton = newsModal.querySelector(".news-modal__close");
+
+        const openNewsModal = (newsId, triggerEl) => {
+          const item = newsData[newsId];
+          if (!item) return;
+
+          lastFocusedElement = triggerEl || document.activeElement;
+          newsModalTitle.textContent = item.title;
+          newsModalDate.textContent = item.dateLabel;
+          newsModalDate.setAttribute("datetime", item.dateValue);
+          newsModalTag.textContent = item.tag;
+          newsModalBody.textContent = item.body;
+
+          newsModal.classList.add("is-open");
+          newsModal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("is-modal-open");
+          if (closeButton) closeButton.focus();
+        };
+
+        const closeNewsModal = () => {
+          if (!newsModal.classList.contains("is-open")) return;
+
+          newsModal.classList.remove("is-open");
+          newsModal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("is-modal-open");
+
+          if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+          }
+        };
+
+        newsButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            openNewsModal(button.dataset.newsId, button);
+          });
+        });
+
+        newsModal.addEventListener("click", (event) => {
+          const target = event.target;
+          if (target instanceof Element && target.closest("[data-news-modal-close]")) {
+            closeNewsModal();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            closeNewsModal();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
