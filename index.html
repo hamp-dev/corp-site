@@ -100,6 +100,25 @@
     .hero {
       padding: 72px 0 56px;
       border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.18;
+      mix-blend-mode: multiply;
+      display: block;
     }
 
     .hero__grid {
@@ -107,6 +126,8 @@
       grid-template-columns: 1fr;
       gap: 24px;
       align-items: end;
+      position: relative;
+      z-index: 1;
     }
 
     .hero__eyebrow {
@@ -707,15 +728,16 @@
 
   <main id="top">
     <section class="hero" aria-label="メインビジュアル">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="images/sozai/defaultheader.png" alt="" />
+      </div>
       <div class="container hero__grid">
         <div>
           <span class="hero__eyebrow">FILIX INC.</span>
-          <h1>
-            クリエイターとコミュニティの熱量を、<br />
-            事業と体験価値につなげる。
-          </h1>
+          <h1>株式会社Filix</h1>
           <p>
-            Filixは、hamp.ai の運営を軸に、イベント起点のコミュニティ体験を設計・開発しています。
+            株式会社Filixは、同人誌・ZINE・創作イベント向けコミュニティプラットフォーム「hamp.ai」の企画・開発・運営を行っています。<br>
+            作家とコミュニティの熱量を、イベント体験と事業価値につなげます。
           </p>
         </div>
       </div>
