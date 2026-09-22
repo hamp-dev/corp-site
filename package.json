@@ -1,0 +1,14 @@
+{
+  "name": "filix-corporate-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Filix corporate website and static news pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/export.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://filix.jp/sitemap.xml
+Disallow: /templates/
+Disallow: /scripts/
+Disallow: /news/posts.json
+Disallow: /news/.generated-pages.json
+Sitemap: https://www.filix.jp/sitemap.xml
